@@ -1,15 +1,18 @@
 # Fusion Equilibrium Challenge (NeurIPS 2026) — reproduction package
 
-Code, pinned environments, weights manifest and entrypoints that regenerate the two submission files of our entry:
+Code, pinned environments, weights manifest and entrypoints that regenerate the two submission files of entry `xiaoxiao5503` (a solo entry):
 
 | file | machine | method | entrypoints |
 |---|---|---|---|
 | `diii_d_*_test.npz` | DIII-D (Challenge 1) | learned: frame MLPs + temporal window model on PCA coefficients of the flux map, scalar models for q95 / β_N, a scalar-consistency correction of the map; profiles (`ch1/profiles/`): `fccx` and `hc10x24` differ in the correction heads, `xhc` is `hc10x24` with the base members contour fine-tuned | `ch1/train.sh` (`ch1/train_xhc.sh` for `xhc`), `ch1/predict.sh` |
-| `mast_*_test.npz` | MAST (Challenge 2, zero-shot) | physics: free-boundary Grad–Shafranov kinetic inverse from coil currents and Thomson profiles, optionally blended with a network trained on synthetic equilibria of the same forward model, its start-up frames re-decoded per functional and corrected by a DIII-D-trained map corrector; selected by a pipeline profile (`ch2/pipelines/`); constants and learned modules from DIII-D labels and our own synthetic equilibria only, no MAST label | `ch2/calibrate_d3d.sh`, `ch2/train_syn_d3d.sh`, `ch2/train_corr_b50.sh`, `ch2/train_dec_e4s.sh`, `ch2/train_mast_net.sh` (network trained on the inputs being predicted), `ch2/predict_mast.sh` |
+| `mast_*_test.npz` | MAST (Challenge 2, zero-shot) | physics: free-boundary Grad–Shafranov kinetic inverse from coil currents and Thomson profiles, optionally blended with a network trained on synthetic equilibria of the same forward model, its start-up frames re-decoded per functional and corrected by a DIII-D-trained map corrector; selected by a pipeline profile (`ch2/pipelines/`); constants and learned modules from DIII-D labels and the package's own synthetic equilibria only, no MAST label | `ch2/calibrate_d3d.sh`, `ch2/train_syn_d3d.sh`, `ch2/train_corr_b50.sh`, `ch2/train_dec_e4s.sh`, `ch2/train_mast_net.sh` (network trained on the inputs being predicted), `ch2/predict_mast.sh` |
 
 Read `PROVENANCE.md` for the per-machine data-provenance statement and the declared compute, `METHODS.md` for the method,
 `RUNBOOK_FINAL.md` for the Final-phase procedure. Licence: MIT (`LICENSE`). The first-wall polygon in
 `ch2/geometry/mast_limiter.json` is FAIR-MAST machine-description data (CC BY-SA 4.0, see `ch2/geometry/NOTICE`).
+
+Talk: an interactive page of the invited talk (NeurIPS 2026 competition workshop, 12 December 2026) is at
+https://fusion.zhouyixiaoxiao.com.
 
 ## Layout
 
@@ -50,7 +53,7 @@ src/                      the code the entrypoints call (module map below); the 
 This repository holds the code, the pinned environments and the sha256 manifests (`weights/*.sha256`), but not the trained
 weights or the generated training data (about 21 GB). Both can be regenerated with the training entrypoints (section
 "Training"); the scripts that produce the generated data are listed in `docs/CH1_GENERATED_DATA.md`. The weights shipped with
-our Final submissions are available from the author on request; `tools/fetch_weights.sh dir <local copy>` places them and
+the Final submissions are available from the author on request; `tools/fetch_weights.sh dir <local copy>` places them and
 checks every file against the manifests. Regenerated weights agree with the shipped ones to the extent stated in
 `PROVENANCE.md` section 3.
 
