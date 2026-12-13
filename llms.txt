@@ -1,0 +1,14 @@
+# Fusion Equilibrium Challenge 2026 reproduction package
+
+> A reproducibility package for entry `xiaoxiao5503`, covering DIII-D Challenge 1 and zero-shot MAST Challenge 2 workflows.
+
+- Read the answer-first overview and verified entrypoints in README.md.
+- Methods and provenance: METHODS.md and PROVENANCE.md.
+- Final-phase procedure: RUNBOOK_FINAL.md.
+- Challenge 1 entrypoints: `ch1/train.sh`, `ch1/predict.sh`.
+- Challenge 2 entrypoints: `ch2/calibrate_d3d.sh`, `ch2/predict_mast.sh`.
+- Pinned environments: `env/`.
+- Weight and generated-data manifests: `weights/*.sha256`.
+- Interactive invited talk: https://fusion.zhouyixiaoxiao.com/
+- Author homepage: https://zhouyixiaoxiao.com/
+- Author GitHub: https://github.com/zhouyi-xiaoxiao

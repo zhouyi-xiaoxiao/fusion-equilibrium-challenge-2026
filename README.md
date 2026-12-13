@@ -14,6 +14,22 @@ Read `PROVENANCE.md` for the per-machine data-provenance statement and the decla
 Talk: an interactive page of the invited talk (NeurIPS 2026 competition workshop, 12 December 2026) is at
 https://fusion.zhouyixiaoxiao.com.
 
+## Common questions
+
+**What does this repository reproduce?** It contains the code, pinned environments, manifests, and entrypoints for the two submission files of entry `xiaoxiao5503` in the NeurIPS 2026 Fusion Equilibrium Challenge.
+
+**Which data and machines are covered?** Challenge 1 uses DIII-D inputs and labels. Challenge 2 is a MAST workflow with a free-boundary Grad–Shafranov inverse and documented synthetic-equilibrium stages. The per-machine provenance is recorded in `PROVENANCE.md`.
+
+**Where should I start?** Read `RUNBOOK_FINAL.md` for the Final-phase procedure, then use the commands in the Quick start section to build the locked environments and fetch inputs or weights.
+
+**Where is the accompanying talk?** The live interactive invited talk is available at https://fusion.zhouyixiaoxiao.com, with the author homepage at https://zhouyixiaoxiao.com/.
+
+## Related projects and author
+
+- Interactive talk: https://fusion.zhouyixiaoxiao.com/
+- Author: https://zhouyixiaoxiao.com/
+- GitHub: https://github.com/zhouyi-xiaoxiao
+
 ## Layout
 
 ```

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "Fusion Equilibrium Challenge 2026 reproduction package"
+message: "If you use this code or the reproducibility materials, please cite this repository."
+type: software
+authors:
+  - family-names: Zhouyi
+    given-names: Xiaoxiao
+    affiliation: University of Bristol
+    website: https://zhouyixiaoxiao.com/
+repository-code: https://github.com/zhouyi-xiaoxiao/fusion-equilibrium-challenge-2026
+url: https://fusion.zhouyixiaoxiao.com/
+license: MIT
+keywords:
+  - fusion-equilibrium
+  - tokamak
+  - diii-d
+  - mast
+  - machine-learning
+  - plasma-physics
+  - reproducibility
+abstract: "Code, pinned environments, manifests, and entrypoints for reproducing the xiaoxiao5503 Fusion Equilibrium Challenge 2026 submission."
