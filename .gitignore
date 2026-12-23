@@ -5,3 +5,5 @@ __pycache__/
 *.pyc
 .DS_Store
 src/.vendor_scorer/
+.venv-smoke/
+examples/out/
