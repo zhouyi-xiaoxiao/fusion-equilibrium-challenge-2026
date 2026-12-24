@@ -1,7 +1,9 @@
 cff-version: 1.2.0
-title: "Fusion Equilibrium Challenge 2026 reproduction package"
-message: "If you use this code or the reproducibility materials, please cite this repository."
+title: "Fusion Equilibrium Challenge 2026: reproduction package of entry xiaoxiao5503"
+message: "If you use this code, please cite this repository."
 type: software
+version: 1.0.0
+date-released: 2026-12-24
 authors:
   - family-names: Zhouyi
     given-names: Xiaoxiao
@@ -18,4 +20,4 @@ keywords:
   - machine-learning
   - plasma-physics
   - reproducibility
-abstract: "Code, pinned environments, manifests, and entrypoints for reproducing the xiaoxiao5503 Fusion Equilibrium Challenge 2026 submission."
+abstract: "Code, pinned environments, manifests and entrypoints of entry xiaoxiao5503 in the NeurIPS 2026 Fusion Equilibrium Challenge: magnetic equilibrium reconstruction from coil currents, plasma current and Thomson scattering, without magnetic probes. Final results: 2nd in Challenge 1 (DIII-D, S = 0.997253), 13th in Challenge 2 (DIII-D to MAST, G = 0.763233)."

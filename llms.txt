@@ -1,14 +1,15 @@
-# Fusion Equilibrium Challenge 2026 reproduction package
+# Fusion Equilibrium Challenge 2026: entry xiaoxiao5503
 
-> A reproducibility package for entry `xiaoxiao5503`, covering DIII-D Challenge 1 and zero-shot MAST Challenge 2 workflows.
+> Code of a solo entry by Xiaoxiao Zhouyi to the NeurIPS 2026 Fusion Equilibrium Challenge: reconstruct the magnetic equilibrium of a tokamak plasma from coil currents, plasma current and Thomson scattering, without magnetic probes. Final results (published 14 November 2026): 2nd of 57 in Challenge 1 (DIII-D, S = 0.997253); 13th in Challenge 2 (zero-shot DIII-D to MAST, G = 0.763233).
 
-- Read the answer-first overview and verified entrypoints in README.md.
-- Methods and provenance: METHODS.md and PROVENANCE.md.
-- Final-phase procedure: RUNBOOK_FINAL.md.
-- Challenge 1 entrypoints: `ch1/train.sh`, `ch1/predict.sh`.
-- Challenge 2 entrypoints: `ch2/calibrate_d3d.sh`, `ch2/predict_mast.sh`.
-- Pinned environments: `env/`.
-- Weight and generated-data manifests: `weights/*.sha256`.
-- Interactive invited talk: https://fusion.zhouyixiaoxiao.com/
-- Author homepage: https://zhouyixiaoxiao.com/
-- Author GitHub: https://github.com/zhouyi-xiaoxiao
+- Final results of the organisers: https://fusion-equilibrium-challenge.sophelio.io/results/
+- Overview and entrypoints: README.md
+- Five-minute example (CPU, no weights, no data): `make smoke`, examples/README.md
+- Methods and provenance: METHODS.md, PROVENANCE.md
+- Final-phase procedure: RUNBOOK_FINAL.md
+- Challenge 1 entrypoints: `ch1/train.sh`, `ch1/predict.sh`
+- Challenge 2 entrypoints: `ch2/calibrate_d3d.sh`, `ch2/predict_mast.sh`
+- Pinned environments: `env/`
+- Weight and generated-data manifests (the weights are not in the repository): `weights/*.sha256`
+- Interactive talk: https://fusion.zhouyixiaoxiao.com/
+- Author: https://zhouyixiaoxiao.com/

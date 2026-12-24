@@ -1,4 +1,49 @@
-# Fusion Equilibrium Challenge (NeurIPS 2026) — reproduction package
+# Fusion Equilibrium Challenge (NeurIPS 2026): the magnetic shape of a plasma, without magnetic probes
+
+A tokamak holds a hot plasma in place with magnetic fields, and the shape of those fields is normally worked out from magnetic
+probes around the plasma. This code works it out **without the probes**: from the currents in the coils, the plasma current, and a
+laser measurement of the plasma's temperature and density.
+
+**Result: 2nd of 57 in Challenge 1, 13th in Challenge 2.** Solo entry `xiaoxiao5503` by Xiaoxiao Zhouyi, in the final results that
+the organisers [published on 14 November 2026](https://fusion-equilibrium-challenge.sophelio.io/results/):
+
+| | question | final place | final score | 1st place |
+|---|---|---|---|---|
+| Challenge 1 | predict new shots of DIII-D, the machine the model was trained on | **2nd** of 57 | S = 0.997253 | 0.997330 |
+| Challenge 2 | predict MAST, a machine of a different shape, with no MAST equilibria to train on | **13th** (44 entries ranked) | G = 0.763233 | shared: 0.949399 and 0.972127 |
+
+S is a composite score of at most 1; G is S on MAST divided by S on DIII-D. In Challenge 2 each of the first
+three places is shared by two entries, so 13th place means that 15 entries are ahead.
+
+![Left: laser temperature readings. Middle: flux surfaces computed from the coil currents alone miss the hidden plasma. Right: with the laser readings they match it.](examples/flux_map.png)
+
+*Output of the example below, with an invented plasma and invented coils inside the real MAST wall (not challenge data).
+Dashed: the hidden plasma. Orange: computed from the coil currents alone. Blue: computed with the laser readings as well.*
+
+## Three ways in
+
+1. **Look.** The [interactive talk](https://fusion.zhouyixiaoxiao.com) explains the problem and the method in 11 scenes, in a browser.
+2. **Try it in five minutes.** No GPU, no weights, no challenge data; about 45 MB of Python packages (Python 3.11 or later):
+
+   ```bash
+   git clone https://github.com/zhouyi-xiaoxiao/fusion-equilibrium-challenge-2026
+   cd fusion-equilibrium-challenge-2026
+   make smoke
+   ```
+
+   It hides a plasma, takes 40 noisy laser readings of it, finds it again, and prints how close it got: a flux-map R² of 0.99998
+   with the laser readings against 0.54 without them.
+   It is a one-unknown toy of the idea behind the MAST method and does not reproduce a competition score
+   ([what it does, and how it was checked](examples/README.md)).
+3. **Reproduce the entry.** Needs Linux and, for DIII-D, a CUDA GPU; the trained weights are not in this repository
+   (see [Weights](#weights)). Start at [What is in this repository](#what-is-in-this-repository), then [Quick start](#quick-start).
+
+How it works, in two sentences. For DIII-D, neural networks predict a compressed flux map, and a correction step then makes the map
+agree with separately predicted shape quantities. For MAST, a physics solver (free-boundary Grad–Shafranov) is fitted to the laser
+data of each time slice, blended with a network trained on synthetic plasmas from the same solver, and corrected with what was learned
+on DIII-D. The full account is in [METHODS.md](METHODS.md).
+
+## What is in this repository
 
 Code, pinned environments, weights manifest and entrypoints that regenerate the two submission files of entry `xiaoxiao5503` (a solo entry):
 
@@ -11,24 +56,13 @@ Read `PROVENANCE.md` for the per-machine data-provenance statement and the decla
 `RUNBOOK_FINAL.md` for the Final-phase procedure. Licence: MIT (`LICENSE`). The first-wall polygon in
 `ch2/geometry/mast_limiter.json` is FAIR-MAST machine-description data (CC BY-SA 4.0, see `ch2/geometry/NOTICE`).
 
+The Challenge 1 score above is that of the third Final submission: DIII-D profile `xhc`, with the MAST file of profile
+`dec_e4s_c1nx`. `ch1/profiles/DEFAULT` names `hc10x24`, the DIII-D profile of the first two submissions; pass `CH1_PROFILE=xhc` for the
+third. The second submission's MAST file has one more step, `zt05`, that is not in this repository (it moved the plasma boundary by at
+most 0.023 mm, see the top of `PROVENANCE.md`). The organisers' table does not say which of the MAST files gave the Challenge 2 score.
+
 Talk: an interactive page of the invited talk (NeurIPS 2026 competition workshop, 12 December 2026) is at
-https://fusion.zhouyixiaoxiao.com.
-
-## Common questions
-
-**What does this repository reproduce?** It contains the code, pinned environments, manifests, and entrypoints for the two submission files of entry `xiaoxiao5503` in the NeurIPS 2026 Fusion Equilibrium Challenge.
-
-**Which data and machines are covered?** Challenge 1 uses DIII-D inputs and labels. Challenge 2 is a MAST workflow with a free-boundary Grad–Shafranov inverse and documented synthetic-equilibrium stages. The per-machine provenance is recorded in `PROVENANCE.md`.
-
-**Where should I start?** Read `RUNBOOK_FINAL.md` for the Final-phase procedure, then use the commands in the Quick start section to build the locked environments and fetch inputs or weights.
-
-**Where is the accompanying talk?** The live interactive invited talk is available at https://fusion.zhouyixiaoxiao.com, with the author homepage at https://zhouyixiaoxiao.com/.
-
-## Related projects and author
-
-- Interactive talk: https://fusion.zhouyixiaoxiao.com/
-- Author: https://zhouyixiaoxiao.com/
-- GitHub: https://github.com/zhouyi-xiaoxiao
+https://fusion.zhouyixiaoxiao.com. Author: Xiaoxiao Zhouyi, https://zhouyixiaoxiao.com/.
 
 ## Layout
 
@@ -57,6 +91,7 @@ weights/                  MANIFEST.sha256 (DIII-D model: 49 files, 1.21 GB), MAN
                           unchanged SC files, 1.08 GB), MANIFEST_CH2.sha256 (shipped learned MAST modules; a syn_* network trained
                           by a Final run is added here), GENERATED.sha256 and GENERATED_XHC.sha256 (training prerequisites, see
                           docs/CH1_GENERATED_DATA.md)
+examples/                 five-minute example (`make smoke`), repository checks (`make check`), sha256 list of the submission code
 tools/                    download_inputs.py, stream_order.py, fetch_weights.sh, verify_manifest.py, validate_final.py,
                           reorder_npz.py, publish_model.py, get_starter.sh, open_audit/ (optional file-read audit),
                           final_slurm.sh (RUNBOOK_FINAL.md section B as SLURM jobs; check / status)
