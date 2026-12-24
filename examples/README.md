@@ -69,7 +69,8 @@ differs from that of the file by at most 0.21 %. This was run with FreeGS 0.8.2,
 **What is invented.** The file is not a measurement and not MAST data; its first line says so. Real are only the first wall and the grid.
 The coils, the 700 kA, and the shape of the current profile, which fixes how the current divides between p′ and FF′, are those of the
 example. The toroidal field, 0.8 T at R = 0.85 m, was made up for the file alone, because the example never needs one: F and q depend on
-it, the flux map, p, p′ and FF′ do not. `geqdsk.from_solver(..., R_vac=..., B_vac=...)` takes another value.
+it, the flux map, p, p′ and FF′ do not. `geqdsk.from_solver(..., R_vac=..., B_vac=...)` takes another value. The wall is FAIR-MAST data
+under CC BY-SA 4.0 ([notice](../ch2/geometry/NOTICE)); keep that note when you pass the file on.
 
 **Conventions.** The flux is in Wb/rad. It is largest on the magnetic axis when the plasma current is positive, as in FreeGS, so that
 J = R p′ + FF′/(μ₀R) and Δ\*ψ = −μ₀RJ. Files from other codes can have the opposite sign of ψ, as the DIII-D maps of the challenge do;
@@ -80,11 +81,11 @@ is infinite; the last value of q is the one at ψ_N = 0.999.
 core and by 0.3 % at ψ_N = 0.95. The coils are filaments inside the area of the grid, outside the wall: the flux map is not smooth there.
 
 **The maps of the competition entry** cannot be exported this way as they are. A submission file holds, for every time slice, the
-65 × 65 flux map (`psirz`, float32, indexed [Z, R]) and two numbers, q95 and β_N. The grid, the time, the plasma current and the toroidal
-field are in the challenge inputs, and the axis and the boundary can be found from the map and the wall. What is missing is p′ and FF′, and
-with them p, F and q as functions of ψ. Two numbers do not determine them, and no pair of profiles belongs to the final maps: those of DIII-D
-come from neural networks, those of MAST are averages of two solutions, warped afterwards. This repository does not fill the gap with
-made-up profiles.
+65 × 65 flux map (`psirz`, float32, indexed [Z, R]) and two numbers, q95 and β_N. The grid, the time, the plasma current and the current of
+the toroidal-field coils are in the challenge inputs, and the axis and the boundary can be found from the map and the wall. What is missing
+is p′ and FF′, and with them p, F and q as functions of ψ. Two numbers do not determine them, and no pair of profiles belongs to the final
+maps: those of DIII-D come from neural networks, those of MAST are averages of a physics solution and a network's map, adjusted afterwards.
+This repository does not fill the gap with made-up profiles.
 
 ## What it does not show
 

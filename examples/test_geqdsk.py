@@ -144,6 +144,20 @@ def test_upside_down():
     assert up["cpasma"] > 0 and abs(up["cpasma"] / down["cpasma"] - 1) < 1e-8
 
 
+def test_plasma_that_touches_the_wall():
+    import smoke
+    s = smoke.load_solver()
+    psi, b = s.equilibrium(smoke.COILS, smoke.IP, smoke.PEAKING, extra_bz=-0.02)
+    g = through_file(gq.from_solver(s, psi, b, s.wall_R, s.wall_Z))
+    gap = np.hypot(g["rbdry"][:, None] - s.wall_R, g["zbdry"][:, None] - s.wall_Z).min()
+    assert b["kind"] == "wall" and gap < 0.02 and g["sibdry"] == float("%.9E" % b["psi_b"])
+    f, axis = gq.Spline(*gq.grid(g), g["psi"]), (g["rmagx"], g["zmagx"])
+    q = gq.safety_factor(f, axis, g["simagx"], g["sibdry"], [1.0], g["fpol"][-1:])[0]
+    assert abs(q / g["qpsi"][-1] - 1) < 1e-6                              # no X-point: the last value is q at psiN = 1
+    err, ratio = grad_shafranov(g, s.coil_flux(smoke.COILS))
+    assert err < 1e-3 and abs(ratio - 1) < 0.001, (err, ratio)
+
+
 def same_plasma_with_the_current_reversed(p, m):
     assert p["cpasma"] > 0 and p["simagx"] > p["sibdry"] and p["pprime"][0] > 0       # axis = maximum for a positive current
     for k in ("cpasma", "simagx", "sibdry", "psi", "pprime", "ffprime"):
