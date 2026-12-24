@@ -23,7 +23,7 @@ Dashed: the hidden plasma. Orange: computed from the coil currents alone. Blue: 
 ## Three ways in
 
 1. **Look.** The [interactive talk](https://fusion.zhouyixiaoxiao.com) explains the problem and the method in 11 scenes, in a browser.
-2. **Try it in five minutes.** No GPU, no weights, no challenge data; about 45 MB of Python packages (Python 3.11 or later):
+2. **Try it in five minutes.** No GPU, no weights, no challenge data; about 45 MB of Python packages (Python 3.11 to 3.14):
 
    ```bash
    git clone https://github.com/zhouyi-xiaoxiao/fusion-equilibrium-challenge-2026

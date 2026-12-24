@@ -12,6 +12,8 @@ smoke: $(VENV)/ready
 	$(VENV)/bin/python examples/test_smoke.py
 
 $(VENV)/ready: examples/requirements.txt
+	@$(PYTHON) -c 'import sys; sys.exit(not (3, 11) <= sys.version_info[:2] <= (3, 14))' || \
+	  { echo "make smoke needs Python 3.11 to 3.14; choose one with: make smoke PYTHON=python3.13"; exit 1; }
 	$(PYTHON) -m venv $(VENV)
 	$(VENV)/bin/python -m pip install --quiet --disable-pip-version-check -r examples/requirements.txt
 	touch $@
