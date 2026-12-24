@@ -7,7 +7,7 @@ make smoke        # from the top of the repository: creates .venv-smoke, install
 or, with NumPy and Matplotlib already installed, `python examples/smoke.py && python examples/test_smoke.py`.
 
 CPU only, no weights, no challenge data, no compiled fusion package. `requirements.txt` pins every package, for Python 3.11 to 3.14.
-The downloads add up to 42–43 MB on Linux x86-64 and 27–34 MB on an Apple-silicon Mac or on 64-bit Windows.
+The downloads add up to 42–43 MB on Linux x86-64 and 30–34 MB on an Apple-silicon Mac or on 64-bit Windows.
 
 ## What it does
 
