@@ -119,9 +119,10 @@ The entry's solver uses 4th-order differences and its own boundary search, the e
 | J from the p′ and FF′ of the example's file, integrated over the plasma | 1.00002 × the plasma current |
 | largest difference of Δ\*ψ and −μ₀RJ in the plasma, relative to the largest value | 6 × 10⁻⁵ without the coils' flux, 2 × 10⁻³ with it |
 
-It also turns an asymmetric exact equilibrium upside down and reverses the current. The second-order differences used for Δ\* are not
-exactly zero for the flux of a coil next to the plasma, hence the two numbers in the last row. Outside this repository, the file was read
-with freeqdsk 0.5.2 and q computed again with SciPy and contourpy: within 6 × 10⁻⁵ up to ψ_N = 0.984, and 3 × 10⁻⁴ at 0.999.
+It also turns an asymmetric exact equilibrium upside down, reverses the current, and exports a plasma that touches the wall. The
+second-order differences used for Δ\* are not exactly zero for the flux of a coil next to the plasma, hence the two numbers in the last
+row. Outside this repository, the file was read with freeqdsk 0.5.2 and q computed again with SciPy and contourpy: within 6 × 10⁻⁵ up to
+ψ_N = 0.984, and 3 × 10⁻⁴ at 0.999.
 
 ## Repository checks
 
