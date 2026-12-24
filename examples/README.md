@@ -62,9 +62,10 @@ print(solved.plasmaCurrent(), solved.q(np.array([0.25, 0.5, 0.75])))
 ```
 
 FreeGS finds coil currents of 548, −221 and −22 kA (the example used 550, −220 and −20 kA), a plasma current of 700.6 kA, and a q that
-differs from that of the file by at most 0.21 %. This was run with FreeGS 0.8.2, freeqdsk 0.4.0 and SciPy 1.13.1. With freeqdsk 0.5,
-`freegs.geqdsk.read` of FreeGS 0.8.2 stops at every file ([issue 123](https://github.com/freegs-plasma/freegs/issues/123)), and SciPy
-1.14 removed a function it calls. The first snippet works with freeqdsk 0.4.0 and 0.5.2.
+differs from that of the file by at most 0.21 % at seven flux surfaces from ψ_N = 0.06 to 0.94. This was run with Python 3.11,
+NumPy 1.26.4, SciPy 1.13.1, FreeGS 0.8.2 and freeqdsk 0.4.0. With freeqdsk 0.5, `freegs.geqdsk.read` of FreeGS 0.8.2 stops at every file
+([issue 123](https://github.com/freegs-plasma/freegs/issues/123)), and SciPy 1.14 removed a function it calls. The first snippet works
+with freeqdsk 0.4.0 and 0.5.2.
 
 **What is invented.** The file is not a measurement and not MAST data; its first line says so. Real are only the first wall and the grid.
 The coils, the 700 kA, and the shape of the current profile, which fixes how the current divides between p′ and FF′, are those of the
