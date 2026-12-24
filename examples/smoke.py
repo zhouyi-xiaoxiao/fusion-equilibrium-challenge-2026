@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Five-minute example: find the shape of a plasma from coil currents and laser readings, without magnetic sensors.
+"""Five-minute example: find the shape of a plasma from coil currents and laser readings, without magnetic probes.
 
     python examples/smoke.py [--out examples/out]
 

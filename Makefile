@@ -13,5 +13,5 @@ smoke: $(VENV)/ready
 
 $(VENV)/ready: examples/requirements.txt
 	$(PYTHON) -m venv $(VENV)
-	$(VENV)/bin/python -m pip install --quiet -r examples/requirements.txt
+	$(VENV)/bin/python -m pip install --quiet --disable-pip-version-check -r examples/requirements.txt
 	touch $@

@@ -1,4 +1,4 @@
-# Fusion Equilibrium Challenge (NeurIPS 2026): the magnetic shape of a plasma, without magnetic sensors
+# Fusion Equilibrium Challenge (NeurIPS 2026): the magnetic shape of a plasma, without magnetic probes
 
 A tokamak holds a hot plasma in place with magnetic fields, and the shape of those fields is normally worked out from magnetic
 probes around the plasma. This code works it out **without the probes**: from the currents in the coils, the plasma current, and a
@@ -12,8 +12,8 @@ the organisers [published on 14 November 2026](https://fusion-equilibrium-challe
 | Challenge 1 | predict new shots of DIII-D, the machine the model was trained on | **2nd** of 57 | S = 0.997253 | 0.997330 |
 | Challenge 2 | predict MAST, a machine of a different shape, with no MAST equilibria to train on | **13th** (44 entries ranked) | G = 0.763233 | shared: 0.949399 and 0.972127 |
 
-S is a composite score of at most 1; G is S on MAST divided by S on DIII-D. In Challenge 2 the organisers gave each of the first
-three places to two entries, so 15 entries are ahead of this one.
+S is a composite score of at most 1; G is S on MAST divided by S on DIII-D. In Challenge 2 each of the first
+three places is shared by two entries, so 13th place means that 15 entries are ahead.
 
 ![Left: laser temperature readings. Middle: flux surfaces computed from the coil currents alone miss the hidden plasma. Right: with the laser readings they match it.](examples/flux_map.png)
 
