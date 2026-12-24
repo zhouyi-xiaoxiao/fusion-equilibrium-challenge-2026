@@ -46,7 +46,7 @@ the finished flux map). `crosscheck_g1.py` solves the hidden plasma again with t
 |---|---|
 | R² between the two flux maps, inside the wall | 0.99999 |
 | largest difference inside the wall | 0.4 % of the flux between axis and boundary |
-| radius of the magnetic axis | 0.9415 m and 0.9422 m |
+| radius of the magnetic axis | 0.9415 m and 0.9421 m |
 
 The entry's solver uses 4th-order differences and its own boundary search, the example second-order differences.
 
