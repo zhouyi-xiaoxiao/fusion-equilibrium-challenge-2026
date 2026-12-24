@@ -10,6 +10,7 @@ check:
 smoke: $(VENV)/ready
 	$(VENV)/bin/python examples/smoke.py
 	$(VENV)/bin/python examples/test_smoke.py
+	$(VENV)/bin/python examples/test_geqdsk.py
 
 $(VENV)/ready: examples/requirements.txt
 	@$(PYTHON) -c 'import sys; sys.exit(not (3, 11) <= sys.version_info[:2] <= (3, 14))' || \

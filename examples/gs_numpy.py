@@ -148,7 +148,8 @@ class Solver:
             u = np.clip((b["psi_axis"] - psi) / (b["psi_axis"] - b["psi_b"]), 0.0, 1.0)
             J = (beta0 * self.R / R0 + (1 - beta0) * R0 / self.R) * (1 - u) ** peaking * b["mask"]
             J = 0.5 * (J + J[:, ::-1])
-            J *= Ip / (J.sum() * self.dR * self.dZ)
+            L = Ip / (J.sum() * self.dR * self.dZ)
+            J *= L
             new = self.plasma_flux(J)
             change = np.max(abs(new - plasma)) / np.ptp(new)
             plasma = plasma + relax * (new - plasma)
@@ -156,5 +157,6 @@ class Solver:
                 break
         psi = plasma + vac
         b = self.boundary(psi)
-        b.update(J=J, n_it=it + 1, change=float(change), converged=bool(change < tol))
+        b.update(J=J, n_it=it + 1, change=float(change), converged=bool(change < tol),
+                 profile={"L": float(L), "beta0": beta0, "R0": R0, "peaking": peaking})
         return psi, b

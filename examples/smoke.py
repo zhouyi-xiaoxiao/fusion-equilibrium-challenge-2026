@@ -11,6 +11,7 @@ plasma and laser readings are invented. No weights, no challenge data, no GPU. S
   3  measurements    40 noisy laser readings of electron temperature along the midplane of that plasma
   4  reconstruction  fit the unmeasured field to the laser readings, given the coil currents and the plasma current
   5  score           compare the fitted flux map with the hidden one; write flux_map.png and result.json
+  6  export          save the fitted plasma as reconstructed.geqdsk, the file format other fusion codes read
 
 This is a one-unknown toy version of the idea behind the MAST pipeline (electron temperature is constant on a flux surface). It does
 not reproduce any competition score.
@@ -25,6 +26,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import geqdsk  # noqa: E402
 from gs_numpy import Solver, greens  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -141,8 +143,11 @@ def main():
     }
     draw(out / "flux_map.png", s, truth, guess, fit, Te)
     (out / "result.json").write_text(json.dumps(res, indent=1) + "\n")
+    wall = np.load(ROOT / "ch2" / "geometry" / "mast_limiter_mask.npz")
+    geqdsk.write(out / "reconstructed.geqdsk", geqdsk.from_solver(s, *fit, wall["limiter_R"], wall["limiter_Z"]),
+                 title="SYNTHETIC example, not MAST data; psi in Wb/rad")
     print(json.dumps(res, indent=1))
-    print("figure:", out / "flux_map.png", " time: %.0f s" % (time.time() - t0))
+    print("figure:", out / "flux_map.png", " equilibrium:", out / "reconstructed.geqdsk", " time: %.0f s" % (time.time() - t0))
     return res
 
 
