@@ -35,6 +35,8 @@ Dashed: the hidden plasma. Orange: computed from the coil currents alone. Blue: 
    with the laser readings against 0.54 without them.
    It is a one-unknown toy of the idea behind the MAST method and does not reproduce a competition score
    ([what it does, and how it was checked](examples/README.md)).
+   It also saves the plasma it found as `examples/out/reconstructed.geqdsk`, a G-EQDSK file: the format in which EFIT, FreeGS and other
+   fusion codes exchange equilibria ([how to read it, and what in it is invented](examples/README.md#the-equilibrium-as-a-g-eqdsk-file)).
 3. **Reproduce the entry.** Needs Linux and, for DIII-D, a CUDA GPU; the trained weights are not in this repository
    (see [Weights](#weights)). Start at [What is in this repository](#what-is-in-this-repository), then [Quick start](#quick-start).
 
